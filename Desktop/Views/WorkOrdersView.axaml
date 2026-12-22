@@ -1,0 +1,75 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Desktop.ViewModels"
+             x:Class="Desktop.Views.WorkOrdersView"
+             x:DataType="vm:WorkOrdersViewModel">
+
+    <Grid RowDefinitions="Auto,Auto,*" Margin="24" RowSpacing="14">
+        <!-- Панель управления -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,180,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="8">
+            <TextBlock Grid.Column="0" Text="Заявки на ремонт" FontSize="24" FontWeight="Bold" VerticalAlignment="Center"/>
+            <ComboBox Grid.Column="1" ItemsSource="{Binding StatusFilters}" SelectedItem="{Binding SelectedStatus}" HorizontalAlignment="Stretch"/>
+            <Button Grid.Column="2" Content="Обновить" Command="{Binding LoadCommand}" Padding="10,8"/>
+            <Button Grid.Column="3" Content="▶ В работу" Command="{Binding StartSelectedCommand}" Padding="10,8"/>
+            <Button Grid.Column="4" Content="✔ Выполнить" Command="{Binding ToggleCompleteCommand}" Padding="10,8"/>
+            <Button Grid.Column="5" Content="🔒 Закрыть" Command="{Binding CloseSelectedCommand}" Padding="10,8"/>
+            <Button Grid.Column="6" Content="+ Новая заявка" Command="{Binding ToggleCreateCommand}"
+                    Background="#2563EB" Foreground="White" FontWeight="SemiBold" Padding="12,8"/>
+        </Grid>
+
+        <!-- Выдвижные формы (Создание или Завершение) -->
+        <StackPanel Grid.Row="1" Spacing="10">
+            <!-- Форма создания -->
+            <Border Background="White" CornerRadius="10" Padding="16" IsVisible="{Binding IsCreateOpen}">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Новая заявка на ремонт" FontWeight="Bold" FontSize="16"/>
+                    <Grid ColumnDefinitions="150,150,*,*" ColumnSpacing="10">
+                        <ComboBox Grid.Column="0" ItemsSource="{Binding OrderTypes}" SelectedItem="{Binding NewType}" HorizontalAlignment="Stretch"/>
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding Priorities}" SelectedItem="{Binding NewPriority}" HorizontalAlignment="Stretch"/>
+                        <ComboBox Grid.Column="2" ItemsSource="{Binding Equipments}" SelectedItem="{Binding SelectedEquipment}"
+                                  DisplayMemberBinding="{Binding Name}" HorizontalAlignment="Stretch" PlaceholderText="Оборудование *"/>
+                        <ComboBox Grid.Column="3" ItemsSource="{Binding Crews}" SelectedItem="{Binding SelectedCrewForCreate}"
+                                  DisplayMemberBinding="{Binding Name}" HorizontalAlignment="Stretch" PlaceholderText="Бригада"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,*,Auto" ColumnSpacing="10">
+                        <TextBox Grid.Column="0" Text="{Binding NewDescription}" Watermark="Описание неисправности *"/>
+                        <TextBox Grid.Column="1" Text="{Binding NewFailureReason}" Watermark="Причина отказа (обязательно для аварийной)"/>
+                        <Button Grid.Column="2" Content="Создать" Command="{Binding CreateOrderCommand}"
+                                Background="#16A34A" Foreground="White" Padding="18,8"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Форма завершения со списанием материала -->
+            <Border Background="White" CornerRadius="10" Padding="16" IsVisible="{Binding IsCompleteOpen}">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Завершение работ и списание материалов" FontWeight="Bold" FontSize="16"/>
+                    <Grid ColumnDefinitions="*,260,120,Auto" ColumnSpacing="10">
+                        <TextBox Grid.Column="0" Text="{Binding CompletionReport}" Watermark="Отчёт о выполненных работах *"/>
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding Materials}" SelectedItem="{Binding SelectedMaterial}"
+                                  DisplayMemberBinding="{Binding Name}" HorizontalAlignment="Stretch" PlaceholderText="Материал (необязательно)"/>
+                        <NumericUpDown Grid.Column="2" Value="{Binding MaterialQty}" Minimum="0.1" Increment="1"/>
+                        <Button Grid.Column="3" Content="Подтвердить" Command="{Binding CompleteSelectedCommand}"
+                                Background="#16A34A" Foreground="White" Padding="16,8"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- Таблица заявок -->
+        <Border Grid.Row="2" Background="White" CornerRadius="10" Padding="12">
+            <DataGrid ItemsSource="{Binding Orders}" SelectedItem="{Binding SelectedOrder}"
+                      AutoGenerateColumns="False" IsReadOnly="True" CanUserSortColumns="True" GridLinesVisibility="Horizontal">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Номер" Binding="{Binding Number}" Width="120"/>
+                    <DataGridTextColumn Header="Тип" Binding="{Binding Type}" Width="105"/>
+                    <DataGridTextColumn Header="Приоритет" Binding="{Binding Priority}" Width="110"/>
+                    <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="135"/>
+                    <DataGridTextColumn Header="Оборудование" Binding="{Binding EquipmentName}" Width="*"/>
+                    <DataGridTextColumn Header="Бригада" Binding="{Binding CrewName}" Width="150"/>
+                    <DataGridTextColumn Header="Простой (ч)" Binding="{Binding DowntimeHours}" Width="105"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>

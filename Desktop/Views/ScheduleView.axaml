@@ -1,0 +1,31 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Desktop.ViewModels"
+             x:Class="Desktop.Views.ScheduleView"
+             x:DataType="vm:ScheduleViewModel">
+
+    <Grid RowDefinitions="Auto,*" Margin="24" RowSpacing="16">
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="12">
+            <TextBlock Grid.Column="0" Text="График планового ТО" FontSize="24" FontWeight="Bold" VerticalAlignment="Center"/>
+            <CheckBox Grid.Column="1" Content="Только просроченные" IsChecked="{Binding OnlyOverdue}" VerticalAlignment="Center"/>
+            <Button Grid.Column="2" Content="Обновить" Command="{Binding LoadCommand}" Padding="12,8"/>
+            <Button Grid.Column="3" Content="+ Сформировать заявку из ТО" Command="{Binding CreateWorkOrderFromSelectedCommand}"
+                    Background="#2563EB" Foreground="White" FontWeight="SemiBold" Padding="14,8"/>
+        </Grid>
+
+        <Border Grid.Row="1" Background="White" CornerRadius="10" Padding="12">
+            <DataGrid ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedSchedule}"
+                      AutoGenerateColumns="False" IsReadOnly="True" CanUserSortColumns="True" GridLinesVisibility="Horizontal">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Дата плана" Binding="{Binding PlannedDate}" Width="120"/>
+                    <DataGridTextColumn Header="Инв. №" Binding="{Binding EquipmentInventory}" Width="120"/>
+                    <DataGridTextColumn Header="Оборудование" Binding="{Binding EquipmentName}" Width="*"/>
+                    <DataGridTextColumn Header="Код ТО" Binding="{Binding MaintenanceCode}" Width="90"/>
+                    <DataGridTextColumn Header="Вид ТО" Binding="{Binding MaintenanceName}" Width="190"/>
+                    <DataGridTextColumn Header="Бригада" Binding="{Binding CrewName}" Width="150"/>
+                    <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="130"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>

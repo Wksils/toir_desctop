@@ -1,0 +1,85 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Desktop.ViewModels"
+             x:Class="Desktop.Views.DashboardView"
+             x:DataType="vm:DashboardViewModel">
+
+    <ScrollViewer Padding="24">
+        <StackPanel Spacing="20">
+            <!-- Шапка -->
+            <Grid ColumnDefinitions="*,Auto,Auto">
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Дашборд мастера цеха" FontSize="24" FontWeight="Bold" Foreground="#0F172A"/>
+                    <TextBlock Text="{Binding LastUpdatedText}" FontSize="12" Foreground="#64748B"/>
+                </StackPanel>
+                <Button Grid.Column="1" Content="🔄 Обновить" Command="{Binding LoadDataCommand}"
+                        Margin="0,0,10,0" Padding="12,8"/>
+                <Button Grid.Column="2" Content="+ Новая заявка" Command="{Binding GoToCreateOrderCommand}"
+                        Background="#2563EB" Foreground="White" FontWeight="SemiBold" Padding="14,8"/>
+            </Grid>
+
+            <!-- 4 карточки KPI -->
+            <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="16">
+                <Border Grid.Column="0" Background="White" CornerRadius="10" Padding="16">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Оборудование в работе" Foreground="#64748B" FontSize="13"/>
+                        <TextBlock Text="{Binding EquipmentInWork}" FontSize="28" FontWeight="Bold" Foreground="#16A34A"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Background="White" CornerRadius="10" Padding="16">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="В ремонте" Foreground="#64748B" FontSize="13"/>
+                        <TextBlock Text="{Binding EquipmentInRepair}" FontSize="28" FontWeight="Bold" Foreground="#EA580C"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Background="White" CornerRadius="10" Padding="16">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Активные заявки" Foreground="#64748B" FontSize="13"/>
+                        <TextBlock Text="{Binding ActiveOrdersCount}" FontSize="28" FontWeight="Bold" Foreground="#2563EB"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="3" Background="White" CornerRadius="10" Padding="16">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Просрочено ТО" Foreground="#64748B" FontSize="13"/>
+                        <TextBlock Text="{Binding OverdueMaintenanceCount}" FontSize="28" FontWeight="Bold" Foreground="#DC2626"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Таблица активных заявок -->
+            <Border Background="White" CornerRadius="10" Padding="16">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Текущие заявки в работе" FontSize="16" FontWeight="Bold" Foreground="#0F172A"/>
+                    <DataGrid ItemsSource="{Binding ActiveOrders}" AutoGenerateColumns="False"
+                              IsReadOnly="True" CanUserSortColumns="True" Height="230" GridLinesVisibility="Horizontal">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Номер" Binding="{Binding Number}" Width="120"/>
+                            <DataGridTextColumn Header="Оборудование" Binding="{Binding EquipmentName}" Width="*"/>
+                            <DataGridTextColumn Header="Тип" Binding="{Binding Type}" Width="110"/>
+                            <DataGridTextColumn Header="Приоритет" Binding="{Binding Priority}" Width="110"/>
+                            <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="130"/>
+                            <DataGridTextColumn Header="Бригада" Binding="{Binding CrewName}" Width="160"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+            <!-- Таблица графика ТО -->
+            <Border Background="White" CornerRadius="10" Padding="16">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Предстоящее и просроченное плановое ТО" FontSize="16" FontWeight="Bold" Foreground="#0F172A"/>
+                    <DataGrid ItemsSource="{Binding UpcomingAndOverdueSchedule}" AutoGenerateColumns="False"
+                              IsReadOnly="True" CanUserSortColumns="True" Height="200" GridLinesVisibility="Horizontal">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Дата плана" Binding="{Binding PlannedDate}" Width="120"/>
+                            <DataGridTextColumn Header="Инв. №" Binding="{Binding EquipmentInventory}" Width="120"/>
+                            <DataGridTextColumn Header="Оборудование" Binding="{Binding EquipmentName}" Width="*"/>
+                            <DataGridTextColumn Header="Вид ТО" Binding="{Binding MaintenanceName}" Width="180"/>
+                            <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="130"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

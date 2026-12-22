@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Desktop.ViewModels"
+             x:Class="Desktop.Views.ReportsView"
+             x:DataType="vm:ReportsViewModel">
+
+    <Grid RowDefinitions="Auto,*" Margin="24" RowSpacing="16">
+        <Grid Grid.Row="0" ColumnDefinitions="*,200,150,150,Auto,Auto" ColumnSpacing="10">
+            <TextBlock Grid.Column="0" Text="Сводный отчёт по цеху" FontSize="24" FontWeight="Bold" VerticalAlignment="Center"/>
+            <ComboBox Grid.Column="1" ItemsSource="{Binding Workshops}" SelectedItem="{Binding SelectedWorkshop}"
+                      DisplayMemberBinding="{Binding Name}" HorizontalAlignment="Stretch"/>
+            <DatePicker Grid.Column="2" SelectedDate="{Binding DateFrom}"/>
+            <DatePicker Grid.Column="3" SelectedDate="{Binding DateTo}"/>
+            <Button Grid.Column="4" Content="Сформировать" Command="{Binding LoadReportCommand}" Padding="12,8"/>
+            <Button Grid.Column="5" Content="📄 Экспорт PDF" Command="{Binding ExportPdfCommand}"
+                    Background="#DC2626" Foreground="White" FontWeight="SemiBold" Padding="14,8"/>
+        </Grid>
+
+        <Border Grid.Row="1" Background="White" CornerRadius="10" Padding="12">
+            <DataGrid ItemsSource="{Binding Rows}" AutoGenerateColumns="False" IsReadOnly="True" GridLinesVisibility="Horizontal">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Раздел" Binding="{Binding BlockName}" Width="240"/>
+                    <DataGridTextColumn Header="Показатель" Binding="{Binding Metric}" Width="*"/>
+                    <DataGridTextColumn Header="Значение" Binding="{Binding Val}" Width="160"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>

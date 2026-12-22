@@ -1,0 +1,54 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Desktop.ViewModels"
+             x:Class="Desktop.Views.EquipmentView"
+             x:DataType="vm:EquipmentViewModel">
+
+    <Grid RowDefinitions="Auto,Auto,*" Margin="24" RowSpacing="16">
+        <!-- Шапка и фильтры -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,220,180,Auto,Auto" ColumnSpacing="10">
+            <TextBlock Grid.Column="0" Text="Реестр оборудования" FontSize="24" FontWeight="Bold" VerticalAlignment="Center"/>
+            <TextBox Grid.Column="1" Text="{Binding SearchText}" Watermark="Поиск (инв. №, название)..." Padding="8"/>
+            <ComboBox Grid.Column="2" ItemsSource="{Binding StatusFilters}" SelectedItem="{Binding SelectedStatus}" HorizontalAlignment="Stretch"/>
+            <Button Grid.Column="3" Content="Найти" Command="{Binding LoadCommand}" Padding="14,8"/>
+            <Button Grid.Column="4" Content="+ Добавить" Command="{Binding ToggleCreatePanelCommand}"
+                    Background="#2563EB" Foreground="White" FontWeight="SemiBold" Padding="14,8"/>
+        </Grid>
+
+        <!-- Выдвижная панель добавления нового оборудования -->
+        <Border Grid.Row="1" Background="White" CornerRadius="10" Padding="16"
+                IsVisible="{Binding IsCreatePanelOpen}">
+            <StackPanel Spacing="12">
+                <TextBlock Text="Новая единица оборудования" FontWeight="Bold" FontSize="16"/>
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+                    <TextBox Grid.Column="0" Text="{Binding NewInvNumber}" Watermark="Инвентарный номер *"/>
+                    <TextBox Grid.Column="1" Text="{Binding NewName}" Watermark="Наименование *"/>
+                    <TextBox Grid.Column="2" Text="{Binding NewModel}" Watermark="Модель *"/>
+                </Grid>
+                <Grid ColumnDefinitions="*,*,*,Auto" ColumnSpacing="12">
+                    <TextBox Grid.Column="0" Text="{Binding NewSerial}" Watermark="Серийный номер *"/>
+                    <ComboBox Grid.Column="1" ItemsSource="{Binding Workshops}" SelectedItem="{Binding SelectedWorkshop}"
+                              DisplayMemberBinding="{Binding Name}" HorizontalAlignment="Stretch" PlaceholderText="Цех *"/>
+                    <DatePicker Grid.Column="2" SelectedDate="{Binding NewCommissionedAt}"/>
+                    <Button Grid.Column="3" Content="Сохранить" Command="{Binding CreateCommand}"
+                            Background="#16A34A" Foreground="White" Padding="18,8"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Таблица оборудования -->
+        <Border Grid.Row="2" Background="White" CornerRadius="10" Padding="12">
+            <DataGrid ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem}"
+                      AutoGenerateColumns="False" IsReadOnly="True" CanUserSortColumns="True" GridLinesVisibility="Horizontal">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Инв. №" Binding="{Binding InventoryNumber}" Width="130"/>
+                    <DataGridTextColumn Header="Наименование" Binding="{Binding Name}" Width="*"/>
+                    <DataGridTextColumn Header="Модель" Binding="{Binding Model}" Width="160"/>
+                    <DataGridTextColumn Header="Серийный №" Binding="{Binding SerialNumber}" Width="140"/>
+                    <DataGridTextColumn Header="Цех" Binding="{Binding WorkshopName}" Width="160"/>
+                    <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="150"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,49 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Desktop.ViewModels"
+             x:Class="Desktop.Views.LoginView"
+             x:DataType="vm:LoginViewModel"
+             Background="#F1F5F9">
+
+    <Border Background="White" CornerRadius="12" Padding="36" Width="420"
+            HorizontalAlignment="Center" VerticalAlignment="Center"
+            BoxShadow="0 4 20 0 #1A000000">
+        <StackPanel Spacing="16">
+            <StackPanel Spacing="4" HorizontalAlignment="Center">
+                <TextBlock Text="ИС «ТОиР-Проф»" FontSize="26" FontWeight="Bold" Foreground="#0F172A" HorizontalAlignment="Center"/>
+                <TextBlock Text="Авторизация в системе" FontSize="14" Foreground="#64748B" HorizontalAlignment="Center"/>
+            </StackPanel>
+
+            <StackPanel Spacing="6">
+                <TextBlock Text="Электронная почта" FontWeight="SemiBold"/>
+                <TextBox Text="{Binding Email}" Watermark="master@toir.ru" Padding="10"/>
+            </StackPanel>
+
+            <StackPanel Spacing="6">
+                <TextBlock Text="Пароль" FontWeight="SemiBold"/>
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBox Grid.Column="0" Text="{Binding Password}"
+                             PasswordChar="{Binding PasswordMaskChar}"
+                             Watermark="Введите пароль" Padding="10"/>
+                    <ToggleButton Grid.Column="1" Content="👁" IsChecked="{Binding ShowPassword}"
+                                  Margin="6,0,0,0" Padding="10"/>
+                </Grid>
+            </StackPanel>
+
+            <Grid ColumnDefinitions="*,Auto">
+                <CheckBox Grid.Column="0" Content="Запомнить меня" IsChecked="{Binding RememberMe}"/>
+                <Button Grid.Column="1" Content="Забыли пароль?" Command="{Binding ForgotPasswordCommand}"
+                        Background="Transparent" Foreground="#2563EB" Padding="0"/>
+            </Grid>
+
+            <Border Background="#FEF2F2" BorderBrush="#FCA5A5" BorderThickness="1" CornerRadius="6" Padding="10"
+                    IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                <TextBlock Text="{Binding ErrorMessage}" Foreground="#DC2626" TextWrapping="Wrap"/>
+            </Border>
+
+            <Button Content="Войти" Command="{Binding LoginCommand}" IsEnabled="{Binding !IsBusy}"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                    Background="#2563EB" Foreground="White" FontWeight="Bold" Padding="12"/>
+        </StackPanel>
+    </Border>
+</UserControl>
